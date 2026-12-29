@@ -1,0 +1,41 @@
+{
+  "eos_id": "eos96ia",
+  "slug": "molgrad-cyp3a4",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "status": "extracted",
+  "caveat": "Only the 80% of the authors' 9,120 compounds that trained the released network; the other 1,824 were its test set and are not stored. Labels are activity in one screen, so positives include substrates as well as inhibitors.",
+  "licence_note": "No licence statement was recorded for the October table, and that value is kept. The stored table now comes from the MolGrad authors' data deposit at ETH Zurich, which is labelled CC BY-NC-ND 4.0. Its structures and labels are Nembri et al.'s curation of the NCGC screen of Veith et al. (PubChem AID 1851).",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "train_split",
+  "n_trained": 7296,
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "cyp3a4_proba",
+      "status": "extracted",
+      "file": "data/cyp3a4_proba.csv",
+      "n_rows": 7296,
+      "n_positives": 2905,
+      "label_type": "binary",
+      "label_rule": "1: active, 0: inactive for CYP3A4 in the bioluminescent high-throughput screen of PubChem AID 1851",
+      "n_excluded": 0,
+      "n_dropped": 2,
+      "n_unparseable_smiles": 0,
+      "source": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/aa9b9735-2355-4cb9-9597-4d00c85c2a17/content",
+      "source_key": "data/cyp/CYP3A4.csv in data.tar.gz, columns SMILES and Class; row order of data/cyp/data_cyp.pt",
+      "dataset_url": "https://doi.org/10.3929/ethz-b-000501185",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "confidence": "high",
+      "evidence": "The checkpoint in the Hub has the same sha256 as models/cyp_noHs.pt of the deposit, dated 11 August 2020. https://github.com/josejimenezluna/molgrad/blob/25fa3c4230792858a05ef79ce402b5c3cad33e09/molexplain/train.py of that day trains CYP3A4 on train_test_split(test_size=0.2, random_state=1337) of data_cyp.pt. The shipped weights give a mean log loss of 0.054 and AUC 0.998 on those 7,296 rows against 1.036 and 0.861 on the other 1,824; over 2,999 other seeds the loss gap is at most 0.13, against 0.98. https://github.com/josejimenezluna/molgrad/blob/25fa3c4230792858a05ef79ce402b5c3cad33e09/molexplain/clean_data.py applied to CYP3A4.csv gives the strings, labels and order of data_cyp.pt.",
+      "note": "Test set, not stored: the 1,824 compounds (721 active) at the test positions of that split over the 9,120 rows of data_cyp.pt. The SMILES here are those of CYP3A4.csv; the network saw the graphs built from their InChI. Two inactive compounds whose InChI RDKit could not read back were dropped. Nembri et al.'s own split is different: 5,093 of these rows are in their training set and 2,203 in their test set. https://github.com/ersilia-os/eos96ia/blob/6facb52eccc11970c14b9f927c9a9306f2766809/model/framework/code/molgrad/train_prod.py, which fits on all rows, was added after the released weights and did not make them. The paper's 10-fold cross-validation used other networks. The model also reads four RDKit descriptors (molecular weight, TPSA, logP, hydrogen-bond donors)."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
