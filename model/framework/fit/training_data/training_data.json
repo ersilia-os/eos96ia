@@ -5,7 +5,7 @@
   "subtask": "Activity prediction",
   "status": "extracted",
   "caveat": "Only the 80% of the authors' 9,120 compounds that trained the released network; the other 1,824 were its test set and are not stored. Labels are activity in one screen, so positives include substrates as well as inhibitors.",
-  "licence_note": "No licence statement was recorded for the October table, and that value is kept. The stored table now comes from the MolGrad authors' data deposit. Its structures and labels are Nembri et al.'s curation of the NCGC screen of Veith et al. (PubChem AID 1851).",
+  "licence_note": "No licence statement was recorded for the October table, and that value is kept. The stored table now comes from the MolGrad authors' data deposit at ETH Zurich, which is labelled CC BY-NC-ND 4.0. Its structures and labels are Nembri et al.'s curation of the NCGC screen of Veith et al. (PubChem AID 1851).",
   "label_origin": "measured",
   "negatives": "measured",
   "training_subset": "train_split",
